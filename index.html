@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101522">
+<title>Social Brain Pro — Creator Command Center</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2c;--panel2:#182238;--line:#26334c;--text:#eef3ff;--muted:#98a7c2;--blue:#6c8cff;--cyan:#54d6d0;--purple:#ad8cff;--green:#69d7a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 75% -10%,#1c2b53 0,transparent 35%),var(--bg);color:var(--text);font:15px Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.app{display:grid;grid-template-columns:255px 1fr;min-height:100vh}.sidebar{background:#0e1525;border-right:1px solid var(--line);padding:24px 16px;display:flex;flex-direction:column;gap:25px}
+.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.logo{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--blue),var(--cyan));display:grid;place-items:center;color:#08101e;font-weight:900;font-size:19px}.brand strong{display:block;font-size:15px;letter-spacing:.08em}.brand small{color:var(--muted);font-size:11px}
+.nav-label{color:#697995;font-size:10px;letter-spacing:.15em;font-weight:800;padding:0 12px;margin-bottom:8px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#aab7ce;text-align:left;padding:11px 12px;border-radius:10px;display:flex;gap:12px;align-items:center}.nav button:hover,.nav button.active{background:#1b2942;color:white}.nav button.active{box-shadow:inset 3px 0 var(--cyan)}.nav .ico{width:19px;text-align:center}.side-bottom{margin-top:auto;background:linear-gradient(145deg,#182b47,#172036);border:1px solid #2b4264;border-radius:14px;padding:15px}.side-bottom p{color:#aab7ce;font-size:12px;line-height:1.5}.side-bottom button{background:#dce8ff;color:#10182a;border:0;border-radius:9px;padding:9px 12px;font-weight:700;width:100%}
+main{padding:30px clamp(18px,4vw,55px);max-width:1500px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:30px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.16em;font-weight:800}.topbar h1{font-size:clamp(24px,3vw,34px);margin:7px 0 4px;letter-spacing:-.04em}.sub{color:var(--muted);margin:0}.status{border:1px solid var(--line);border-radius:30px;padding:8px 12px;color:#b8c7df;font-size:12px;white-space:nowrap}.status i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--green);margin-right:7px}
+.page{display:none}.page.active{display:block}.hero{background:linear-gradient(115deg,#1a2d4b,#18223c 55%,#29244a);border:1px solid #334566;border-radius:20px;padding:clamp(22px,4vw,38px);position:relative;overflow:hidden;margin-bottom:22px}.hero:after{content:"✳";position:absolute;right:5%;top:-55px;font-size:210px;color:#ffffff09}.hero h2{font-size:clamp(23px,3vw,34px);max-width:650px;margin:9px 0 10px;letter-spacing:-.04em}.hero p{color:#b6c4dc;max-width:650px;line-height:1.65}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{border:1px solid var(--line);background:#1b2942;color:#eaf1ff;border-radius:10px;padding:11px 15px;font-weight:700}.btn.primary{background:linear-gradient(120deg,#7c91ff,#56d6d0);border:0;color:#0a1322}.btn:hover{filter:brightness(1.12);transform:translateY(-1px)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.card{background:linear-gradient(160deg,#141e32,#111a2b);border:1px solid var(--line);border-radius:16px;padding:19px}.card h3{margin:10px 0 7px;font-size:16px}.card p{color:var(--muted);font-size:13px;line-height:1.55;margin:0}.card .symbol{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#243451;font-size:19px}.section-title{display:flex;align-items:end;justify-content:space-between;margin:27px 0 14px}.section-title h2{font-size:18px;margin:0}.section-title span{font-size:12px;color:var(--muted)}
+.workspace{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:17px}.form-card,.result-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:21px}.form-card h2,.result-card h2{font-size:17px;margin:0 0 18px}.field{display:grid;gap:7px;margin-bottom:15px}.field label{font-size:12px;color:#b9c7dc;font-weight:700}.field input,.field select,.field textarea{width:100%;background:#0c1424;border:1px solid #2a3954;border-radius:9px;color:var(--text);padding:11px 12px;outline:none}.field textarea{min-height:95px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px #6c8cff20}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.result-output{color:#dce6f8;line-height:1.7;font-size:14px;white-space:pre-wrap;min-height:210px}.placeholder{color:#71819e}.result-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}.copy{background:#243451;border:1px solid #344765;color:#dce8ff;border-radius:8px;padding:7px 10px;font-size:12px}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}.chip{font-size:11px;color:#b6c8e8;background:#1d2b43;border:1px solid #304360;padding:6px 9px;border-radius:20px}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.day{background:#131e31;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:85px}.day b{font-size:11px;color:var(--cyan)}.day small{display:block;color:#b9c6db;margin-top:9px;font-size:11px;line-height:1.4}
+.note{color:var(--muted);font-size:12px;line-height:1.6;margin-top:14px}.toast{position:fixed;bottom:20px;right:20px;background:#1c3150;border:1px solid #46658b;color:white;padding:12px 16px;border-radius:10px;display:none;z-index:5}
+@media(max-width:900px){.app{grid-template-columns:1fr}.sidebar{position:sticky;top:0;z-index:4;padding:12px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 4px}.sidebar .nav-label,.side-bottom{display:none}.nav{display:flex;overflow-x:auto}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.nav button .ico{display:none}main{padding:23px 16px}.grid{grid-template-columns:repeat(2,1fr)}.workspace{grid-template-columns:1fr}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.two{grid-template-columns:1fr}.calendar{grid-template-columns:repeat(2,1fr)}.topbar{align-items:flex-start}.status{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">S</div><div><strong>SOCIAL BRAIN</strong><small>PRO CREATOR STUDIO</small></div></div>
+  <div><div class="nav-label">WORKSPACE</div><nav class="nav">
+    <button class="active" data-page="dashboard"><span class="ico">⌂</span>Overview</button>
+    <button data-page="chat"><span class="ico">✧</span>Ask AI</button>
+    <button data-page="ideas"><span class="ico">✦</span>Topic Finder</button>
+    <button data-page="hooks"><span class="ico">◎</span>Hook Studio</button>
+    <button data-page="scripts"><span class="ico">▤</span>Script Writer</button>
+    <button data-page="style"><span class="ico">▣</span>Video Director</button>
+    <button data-page="calendar"><span class="ico">▦</span>Content Planner</button>
+  </nav></div>
+  <div class="side-bottom"><b>Creator mindset</b><p>Consistency beats occasional perfection. Build, publish, learn, repeat.</p><button onclick="go('ideas')">Create a content idea ↗</button></div>
+</aside>
+<main>
+<header class="topbar"><div><div class="eyebrow">CREATOR COMMAND CENTER</div><h1 id="pageTitle">Your content. One control room.</h1><p class="sub" id="pageSub">Plan smarter, create faster, publish with purpose.</p></div><div class="status"><i></i> Studio ready</div></header>
+
+<section class="page active" id="dashboard">
+  <div class="hero"><div class="eyebrow">WELCOME TO YOUR CREATOR WORKSPACE</div><h2>Turn your next big idea into content people want to watch.</h2><p>A focused workspace for social media creators — discover topics, sharpen hooks, structure scripts and plan consistent publishing.</p><div class="hero-actions"><button class="btn primary" onclick="go('ideas')">✦ Find video ideas</button><button class="btn" onclick="go('hooks')">Build a stronger hook</button></div></div>
+  <div class="grid">
+    <div class="card"><div class="symbol">✦</div><h3>Topic Finder</h3><p>Generate fresh angles and content concepts for your niche and audience.</p></div>
+    <div class="card"><div class="symbol">◎</div><h3>Hook Studio</h3><p>Write scroll-stopping openings, curiosity gaps and strong first lines.</p></div>
+    <div class="card"><div class="symbol">▤</div><h3>Script Writer</h3><p>Shape your idea into a clear beginning, middle, payoff and call to action.</p></div>
+    <div class="card"><div class="symbol">▣</div><h3>Video Director</h3><p>Plan scenes, visuals, pacing, captions, B-roll and editing rhythm.</p></div>
+    <div class="card"><div class="symbol">▦</div><h3>Content Planner</h3><p>Create a practical 30-day publishing calendar with varied formats.</p></div>
+    <div class="card"><div class="symbol">↗</div><h3>Creator workflow</h3><p>Use the generated briefs as a starting point, then validate trends and audience fit.</p></div>
+  </div>
+  <div class="section-title"><h2>Quick start</h2><span>Choose a workflow</span></div>
+  <div class="chips"><span class="chip">YouTube Shorts</span><span class="chip">Instagram Reels</span><span class="chip">Long-form YouTube</span><span class="chip">Hindi content</span><span class="chip">Storytelling</span></div>
+</section>
+
+<section class="page" id="chat">
+ <div class="section-title"><h2>Ask Social Brain AI</h2><span>Ask anything — get a real AI answer</span></div>
+ <div class="workspace"><div class="form-card"><h2>Your question</h2>
+  <div class="field"><label>What would you like help with?</label><textarea id="chatQuestion" placeholder="e.g. Give me 5 YouTube Shorts ideas about AI for beginners, with hooks and scripts..."></textarea></div>
+  <div class="two"><div class="field"><label>Language</label><select id="chatLang"><option>Hindi</option><option>Hinglish</option><option>English</option></select></div><div class="field"><label>Answer style</label><select id="chatStyle"><option>Detailed and practical</option><option>Short and simple</option><option>Step-by-step</option><option>Creative</option></select></div></div>
+  <button class="btn primary" id="askButton" onclick="askAnything()">Ask AI ↗</button>
+  <p class="note">Answers are generated using the connected AI service. An API key and server setup are required.</p>
+ </div><div class="result-card"><div class="result-head"><h2>AI answer</h2><button class="copy" onclick="copyResult()">Copy</button></div><div class="result-output placeholder" id="chatOutput">Your AI answer will appear here.</div></div></div>
+</section>
+
+<section class="page" id="ideas">
+ <div class="section-title"><h2>Topic Finder</h2><span>Generate a content idea brief</span></div>
+ <div class="workspace"><div class="form-card"><h2>Set your creative direction</h2>
+  <div class="two"><div class="field"><label>Platform</label><select id="iPlatform"><option>YouTube Shorts</option><option>Instagram Reels</option><option>YouTube Long Videos</option><option>Facebook Reels</option></select></div><div class="field"><label>Language</label><select id="iLang"><option>Hindi</option><option>Hinglish</option><option>English</option></select></div></div>
+  <div class="field"><label>Your niche</label><select id="iNiche"><option>Technology & AI</option><option>Facts & Mystery</option><option>Education</option><option>Entertainment</option><option>Business & Finance</option><option>Gaming</option><option>Fitness & Lifestyle</option><option>Beauty & Fashion</option></select></div>
+  <div class="field"><label>Audience / specific interest</label><input id="iAudience" placeholder="e.g. beginners who want to learn AI"></div>
+  <div class="field"><label>Topic direction (optional)</label><textarea id="iDirection" placeholder="e.g. lesser-known ChatGPT features, practical AI tools..."></textarea></div>
+  <button class="btn primary" onclick="generate('ideas')">Generate idea brief ↗</button>
+ </div><div class="result-card"><div class="result-head"><h2>Your creative brief</h2><button class="copy" onclick="copyResult()">Copy</button></div><div class="result-output placeholder" id="output">Your generated content brief will appear here. This offline starter creates a structured prompt you can copy into your preferred AI assistant.</div></div></div>
+</section>
+
+<section class="page" id="hooks">
+ <div class="section-title"><h2>Hook Studio</h2><span>Make the first seconds count</span></div>
+ <div class="workspace"><div class="form-card"><h2>Build your opening</h2>
+  <div class="field"><label>Video topic</label><input id="hTopic" placeholder="e.g. 5 AI tools that save hours"></div>
+  <div class="two"><div class="field"><label>Platform</label><select id="hPlatform"><option>Short-form video</option><option>YouTube long-form</option></select></div><div class="field"><label>Hook style</label><select id="hStyle"><option>Curiosity gap</option><option>Bold claim</option><option>Unexpected fact</option><option>Problem / solution</option><option>Story opening</option></select></div></div>
+  <div class="field"><label>Audience</label><input id="hAudience" placeholder="Who should stop scrolling?"></div>
+  <button class="btn primary" onclick="generate('hooks')">Create hook pack ↗</button>
+ </div><div class="result-card"><div class="result-head"><h2>Hook pack</h2><button class="copy" onclick="copyResult()">Copy</button></div><div class="result-output placeholder" id="output2">Add a topic to create a set of hook directions and a reusable AI prompt.</div></div></div>
+</section>
+
+<section class="page" id="scripts">
+ <div class="section-title"><h2>Script Writer</h2><span>From idea to structured script</span></div>
+ <div class="workspace"><div class="form-card"><h2>Script settings</h2>
+  <div class="field"><label>Video idea</label><textarea id="sTopic" placeholder="What is the video about?"></textarea></div>
+  <div class="two"><div class="field"><label>Format</label><select id="sFormat"><option>30–45 second Short</option><option>60 second Reel</option><option>3–5 minute video</option><option>8–12 minute video</option></select></div><div class="field"><label>Tone</label><select id="sTone"><option>Curious and energetic</option><option>Friendly and simple</option><option>Documentary</option><option>Funny and playful</option><option>Expert and credible</option></select></div></div>
+  <div class="field"><label>Must include (optional)</label><input id="sInclude" placeholder="e.g. example, story, CTA"></div>
+  <button class="btn primary" onclick="generate('scripts')">Build script prompt ↗</button>
+ </div><div class="result-card"><div class="result-head"><h2>Script blueprint</h2><button class="copy" onclick="copyResult()">Copy</button></div><div class="result-output placeholder" id="output3">Your script structure and writing prompt will appear here.</div></div></div>
+</section>
+
+<section class="page" id="style">
+ <div class="section-title"><h2>Video Director</h2><span>Visual language, pacing and edit plan</span></div>
+ <div class="workspace"><div class="form-card"><h2>Direct your video</h2>
+  <div class="field"><label>Video concept</label><input id="vTopic" placeholder="Describe your video concept"></div>
+  <div class="two"><div class="field"><label>Visual style</label><select id="vStyle"><option>Cinematic documentary</option><option>Fast-paced creator edit</option><option>Minimal talking head</option><option>Screen-record tutorial</option><option>Story-driven visuals</option></select></div><div class="field"><label>Platform</label><select id="vPlatform"><option>Vertical 9:16</option><option>Landscape 16:9</option><option>Square 1:1</option></select></div></div>
+  <div class="field"><label>Available footage / tools</label><input id="vTools" placeholder="e.g. phone camera, screen recording, stock footage"></div>
+  <button class="btn primary" onclick="generate('style')">Create director's plan ↗</button>
+ </div><div class="result-card"><div class="result-head"><h2>Production plan</h2><button class="copy" onclick="copyResult()">Copy</button></div><div class="result-output placeholder" id="output4">Your shot list, pacing and editing prompt will appear here.</div></div></div>
+</section>
+
+<section class="page" id="calendar">
+ <div class="section-title"><h2>Content Planner</h2><span>Simple 30-day planning framework</span></div>
+ <div class="form-card"><div class="two"><div class="field"><label>Primary niche</label><input id="cNiche" value="Technology & AI"></div><div class="field"><label>Posting frequency</label><select id="cFreq"><option>1 post per day</option><option>3 posts per week</option><option>5 posts per week</option></select></div></div><button class="btn primary" onclick="makeCalendar()">Build 30-day calendar ↗</button><p class="note">This creates a repeatable planning framework. Validate current trends and adapt topics to your audience before publishing.</p></div>
+ <div class="section-title"><h2>Publishing rhythm</h2><span>Sample weekly structure</span></div><div class="calendar" id="calendarGrid"></div>
+</section>
+<p class="note">SOCIAL BRAIN PRO is a creator-planning starter app. It does not automatically fetch live trends, publish posts, or connect to social accounts. Use an AI assistant or approved integrations for research and publishing.</p>
+</main>
+</div><div class="toast" id="toast">Copied to clipboard</div>
+<script>
+const titles={dashboard:["Your content. One control room.","Plan smarter, create faster, publish with purpose."],chat:["Ask anything. Get a real answer.","Your AI creator assistant is ready to help."],ideas:["Find your next content angle.","Turn a niche and audience into a focused creative brief."],hooks:["Win attention in the opening seconds.","Create curiosity without misleading your audience."],scripts:["Turn ideas into watchable stories.","Build a clear structure with a satisfying payoff."],style:["Direct the look and feel of your video.","Plan shots, pacing, captions and editing."],calendar:["Build a consistent publishing rhythm.","Create a practical calendar you can actually follow."]};
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));document.getElementById('pageTitle').textContent=titles[id][0];document.getElementById('pageSub').textContent=titles[id][1];window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+let lastResult='';
+function setOutput(id,text){lastResult=text;const el=document.getElementById(id);el.textContent=text;el.classList.remove('placeholder')}
+async function generate(type){
+ let prompt='',id='',button;
+ if(type==='ideas'){id='output';button=document.querySelector("#ideas button[onclick*=\"generate\"]");let platform=document.getElementById('iPlatform').value,lang=document.getElementById('iLang').value,niche=document.getElementById('iNiche').value,a=document.getElementById('iAudience').value,d=document.getElementById('iDirection').value;
+ prompt=`Respond in ${lang}. Act as a senior social media strategist. Create 10 original video ideas for ${platform} in ${niche}. Target audience: ${a||'curious beginners'}. Direction: ${d||'fresh, useful and surprising angles'}. For each give title, audience need, unique angle, hook, format and fact-check notes. Rank by relevance and production ease.`;}
+ if(type==='hooks'){id='output2';button=document.querySelector("#hooks button[onclick*=\"generate\"]");let t=document.getElementById('hTopic').value,p=document.getElementById('hPlatform').value,s=document.getElementById('hStyle').value,a=document.getElementById('hAudience').value;
+ if(!t.trim()){setOutput(id,'Please enter a video topic first.');return;}
+ prompt=`Write 12 distinct opening hooks for a ${p} video about: ${t}. Style: ${s}. Audience: ${a||'general audience'}. Mix spoken, visual-first and question-led hooks. Explain the curiosity and first visual for each. Keep claims truthful. Select the best 3.`;}
+ if(type==='scripts'){id='output3';button=document.querySelector("#scripts button[onclick*=\"generate\"]");let t=document.getElementById('sTopic').value,f=document.getElementById('sFormat').value,tone=document.getElementById('sTone').value,inc=document.getElementById('sInclude').value;
+ if(!t.trim()){setOutput(id,'Please enter your video idea first.');return;}
+ prompt=`Write a complete original ${f} video script about: ${t}. Tone: ${tone}. Include: ${inc||'one memorable example and natural CTA'}. Structure hook, context, main points with examples, payoff and CTA. Include approximate timing, voiceover and on-screen text. Do not invent statistics; flag facts needing verification.`;}
+ if(type==='style'){id='output4';button=document.querySelector("#style button[onclick*=\"generate\"]");let t=document.getElementById('vTopic').value,s=document.getElementById('vStyle').value,p=document.getElementById('vPlatform').value,tools=document.getElementById('vTools').value;
+ if(!t.trim()){setOutput(id,'Please describe your video concept first.');return;}
+ prompt=`Act as a video director and editor. Create a practical scene-by-scene production plan for: ${t}. Visual style: ${s}. Format: ${p}. Available resources: ${tools||'phone camera and basic editing software'}. Include shot list, framing, B-roll, on-screen text, sound, pacing, transitions, editing notes and thumbnail idea.`;}
+ if(type==='ideas' && !document.getElementById('iNiche').value){setOutput(id,'Please select a niche first.');return;}
+ const old=button?.textContent;if(button){button.disabled=true;button.textContent='AI is thinking…';}
+ setOutput(id,'AI is preparing your answer…');
+ try{await askAI(prompt,id);}finally{if(button){button.disabled=false;button.textContent=old;}}
+}
+async function askAI(prompt, outputId){
+ const el=document.getElementById(outputId);
+ try {
+  const response=await fetch('/.netlify/functions/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:prompt})});
+  const data=await response.json();
+  if(!response.ok) throw new Error(data.error || 'AI request failed');
+  setOutput(outputId,data.answer || 'No answer returned.');
+ } catch(err) {
+  setOutput(outputId,'Connection error: '+err.message+'\n\nPlease confirm that the AI server is running and OPENAI_API_KEY is configured.');
+ }
+}
+async function askAnything(){
+ const q=document.getElementById('chatQuestion').value.trim();
+ const lang=document.getElementById('chatLang').value;
+ const style=document.getElementById('chatStyle').value;
+ if(!q){setOutput('chatOutput','Please type a question first.');return;}
+ const btn=document.getElementById('askButton');btn.disabled=true;btn.textContent='Thinking…';
+ setOutput('chatOutput','AI is preparing your answer…');
+ try { await askAI('Answer in '+lang+'. Style: '+style+'. Be useful, accurate, clear and practical. If the question is about content creation, give actionable examples. User question: '+q,'chatOutput'); }
+ finally {btn.disabled=false;btn.textContent='Ask AI ↗';}
+}
+function copyResult(){if(!lastResult){toast('Generate a brief first');return}navigator.clipboard.writeText(lastResult).then(()=>toast('Copied to clipboard')).catch(()=>toast('Select and copy the text manually'))}
+function toast(t){let e=document.getElementById('toast');e.textContent=t;e.style.display='block';setTimeout(()=>e.style.display='none',2200)}
+function makeCalendar(){let niche=document.getElementById('cNiche').value||'Your niche',freq=document.getElementById('cFreq').value;let themes=['Beginner guide','Common mistake','Myth vs fact','Step-by-step tutorial','Personal story','Tool or resource review','Audience Q&A','Behind the scenes','Case study','Quick tips'];let g=document.getElementById('calendarGrid');g.innerHTML='';for(let i=1;i<=30;i++){let d=document.createElement('div');d.className='day';d.innerHTML=`<b>DAY ${i}</b><small>${niche}: ${themes[(i-1)%themes.length]}<br>${freq}</small>`;g.appendChild(d)}toast('30-day framework created')}
+makeCalendar();
+</script>
+</body></html>
